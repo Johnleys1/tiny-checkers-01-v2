@@ -79,6 +79,7 @@ def EV(Bd,w):
  bm,bk,wm,wk=Bd
  s=100*(bm.bit_count()-wm.bit_count())+200*(bk.bit_count()-wk.bit_count())
  s+=3*((bm&0x3c3c3c3c3c3c3c3c).bit_count()-(wm&0x3c3c3c3c3c3c3c3c).bit_count())
+ s+=4*((bm&255).bit_count()-(wm>>56).bit_count())
  s+=6*((bk&0x3c3c3c3c0000).bit_count()-(wk&0x3c3c3c3c0000).bit_count())
  for r in range(8):s+=r*(bm>>r*8&255).bit_count()-(7-r)*(wm>>r*8&255).bit_count()
  return s if w==0 else -s
