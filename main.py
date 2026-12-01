@@ -79,7 +79,11 @@ def EV(Bd,w):
  bm,bk,wm,wk=Bd
  s=100*(bm.bit_count()-wm.bit_count())+200*(bk.bit_count()-wk.bit_count())
  s+=3*((bm&0x3c3c3c3c3c3c3c3c).bit_count()-(wm&0x3c3c3c3c3c3c3c3c).bit_count())
- s+=6*((bk&0x3c3c3c3c0000).bit_count()-(wk&0x3c3c3c3c0000).bit_count())
+ s+=6*((bk&0x3c3c3c3c3c3c3c3c).bit_count()-(wk&0x3c3c3c3c3c3c3c3c).bit_count())
+ for x,sg in ((bm,1),(wm,-1)):
+  while x:
+   v=x&-x;x^=v;i=v.bit_length()-1
+   s+=sg*(i//8 if sg>0 else 7-i//8)
  return s if w==0 else -s
 def QS(Bd,w,a,be,pl,nc):
  global N
