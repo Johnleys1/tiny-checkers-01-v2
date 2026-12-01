@@ -12,7 +12,7 @@ J=((9,g),(7,b),(-7,g),(-9,b))
 F=0xff<<56
 G=0xff
 N=0
-B=8000
+B=10000
 T={}
 KL=[[0,0] for _ in range(64)]
 class X(Exception):pass
@@ -83,7 +83,7 @@ def EV(Bd,w):
  for x,sg in ((bm,1),(wm,-1)):
   while x:
    v=x&-x;x^=v;i=v.bit_length()-1
-   s+=sg*2*(i//8 if sg>0 else 7-i//8)
+   s+=sg*(i//8 if sg>0 else 7-i//8)
  return s if w==0 else -s
 def QS(Bd,w,a,be,pl,nc):
  global N
