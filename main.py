@@ -17,7 +17,7 @@ T={}
 H={}
 KL=[[0,0] for _ in range(64)]
 class X(Exception):pass
-def sh(x,s):return (x<<s if s>0 else x>>-s)&0xffffffffffffffff
+def sh(x,s):return (x<<s if s>0 else x>>-s)&(1<<64)-1
 def ms(m):return "".join(chr(97+i%8)+str(i//8+1) for i in m[4])
 def ps(s):
  p=s.split();t=p[0];z=[0,0,0,0]
