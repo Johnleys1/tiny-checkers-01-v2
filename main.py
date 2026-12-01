@@ -12,9 +12,8 @@ J=((9,g),(7,b),(-7,g),(-9,b))
 F=0xff<<56
 G=0xff
 N=0
-B=10000
+B=9000
 T={}
-H={}
 KL=[[0,0] for _ in range(64)]
 class X(Exception):pass
 def sh(x,s):return (x<<s if s>0 else x>>-s)&(1<<64)-1
@@ -111,10 +110,9 @@ def SR(Bd,w,d,a,be,pl,nc):
  if not mv:return -9999+pl
  if d<=0:return QS(Bd,w,a,be,pl,nc)
  def ok(m):
-  k=(m[0],m[1])
   if m==tm:return 99999
   if m[2]:return 10000+100*m[2].bit_count()+(500 if m[3] else 0)
-  return 5000 if k in KL[pl] else H.get(k,0)
+  return 5000 if (m[0],m[1]) in KL[pl] else 0
  mv.sort(key=ok,reverse=True)
  a0=a;bst=-10**9;bmv=None
  for i,m in enumerate(mv):
@@ -129,7 +127,6 @@ def SR(Bd,w,d,a,be,pl,nc):
   if a>=be:
    if not m[2]:
     KL[pl][1]=KL[pl][0];KL[pl][0]=(m[0],m[1])
-    H[(m[0],m[1])]=H.get((m[0],m[1]),0)+d*d
    break
  T[k]=(d,bst,2 if bst<=a0 else 1 if bst>=be else 0,bmv)
  return bst
