@@ -14,6 +14,7 @@ G=0xff
 N=0
 B=10000
 T={}
+H={}
 KL=[[0,0] for _ in range(64)]
 class X(Exception):pass
 def sh(x,s):return (x<<s if s>0 else x>>-s)&0xffffffffffffffff
@@ -80,10 +81,7 @@ def EV(Bd,w):
  s=100*(bm.bit_count()-wm.bit_count())+200*(bk.bit_count()-wk.bit_count())
  s+=3*((bm&0x3c3c3c3c3c3c3c3c).bit_count()-(wm&0x3c3c3c3c3c3c3c3c).bit_count())
  s+=6*((bk&0x3c3c3c3c0000).bit_count()-(wk&0x3c3c3c3c0000).bit_count())
- for x,sg in ((bm,1),(wm,-1)):
-  while x:
-   v=x&-x;x^=v;i=v.bit_length()-1
-   s+=sg*(i//8 if sg>0 else 7-i//8)
+ for r in range(8):s+=r*(bm>>r*8&255).bit_count()-(7-r)*(wm>>r*8&255).bit_count()
  return s if w==0 else -s
 def QS(Bd,w,a,be,pl,nc):
  global N
@@ -113,9 +111,10 @@ def SR(Bd,w,d,a,be,pl,nc):
  if not mv:return -9999+pl
  if d<=0:return QS(Bd,w,a,be,pl,nc)
  def ok(m):
+  k=(m[0],m[1])
   if m==tm:return 99999
   if m[2]:return 10000+100*m[2].bit_count()+(500 if m[3] else 0)
-  return 5000 if (m[0],m[1]) in KL[pl] else 0
+  return 5000 if k in KL[pl] else H.get(k,0)
  mv.sort(key=ok,reverse=True)
  a0=a;bst=-10**9;bmv=None
  for i,m in enumerate(mv):
@@ -130,6 +129,7 @@ def SR(Bd,w,d,a,be,pl,nc):
   if a>=be:
    if not m[2]:
     KL[pl][1]=KL[pl][0];KL[pl][0]=(m[0],m[1])
+    H[(m[0],m[1])]=H.get((m[0],m[1]),0)+d*d
    break
  T[k]=(d,bst,2 if bst<=a0 else 1 if bst>=be else 0,bmv)
  return bst
