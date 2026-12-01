@@ -12,7 +12,7 @@ J=((9,g),(7,b),(-7,g),(-9,b))
 F=0xff<<56
 G=0xff
 N=0
-B=10000
+B=9000
 T={}
 KL=[[0,0] for _ in range(64)]
 class X(Exception):pass
